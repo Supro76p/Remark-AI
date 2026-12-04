@@ -1,0 +1,731 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>Remark AI — Smart Keyboard</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --purple: #8065dc;
+  --purple-light: #f0ebff;
+  --text: #20202a;
+  --muted: #92919e;
+  --border: #eeeeF3;
+  --bg: #f7f7fa;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  background: white;
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+}
+
+button, textarea {
+  font: inherit;
+}
+
+.app {
+  width: 100%;
+  max-width: 520px;
+  min-height: 100dvh;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  background: white;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* HEADER */
+
+.header {
+  padding: 20px 20px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.logo {
+  width: 39px;
+  height: 39px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #a38aff, #7254ce);
+  color: white;
+  display: grid;
+  place-items: center;
+  font-size: 21px;
+  font-weight: 800;
+  box-shadow: 0 5px 14px #8065dc35;
+}
+
+.brand-name {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  font-size: 18px;
+  letter-spacing: -0.6px;
+}
+
+.brand-sub {
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 2px;
+  letter-spacing: 1.2px;
+}
+
+.status {
+  font-size: 11px;
+  color: #6c56b5;
+  background: var(--purple-light);
+  border-radius: 20px;
+  padding: 7px 11px;
+  font-weight: 700;
+}
+
+/* EDITOR */
+
+.main {
+  padding: 20px 17px 12px;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.section-heading span:first-child {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #777583;
+}
+
+.clear-btn {
+  border: 0;
+  background: transparent;
+  color: #9996a4;
+  font-size: 12px;
+  padding: 5px;
+}
+
+.editor-card {
+  border: 1px solid #e9e5f2;
+  border-radius: 19px;
+  padding: 15px;
+  background: #fff;
+  box-shadow: 0 5px 20px #21144a08;
+}
+
+#editor {
+  width: 100%;
+  min-height: 115px;
+  resize: vertical;
+  border: 0;
+  outline: 0;
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.65;
+  background: transparent;
+}
+
+#editor::placeholder {
+  color: #b7b5c0;
+}
+
+.editor-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #f1eff5;
+  padding-top: 11px;
+  margin-top: 8px;
+}
+
+.editor-hint {
+  font-size: 11px;
+  color: #aaa8b3;
+}
+
+.copy-btn {
+  background: #f3efff;
+  color: #7358c8;
+  border: 0;
+  border-radius: 9px;
+  padding: 8px 13px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* AI BUTTON */
+
+.ai-area {
+  margin-top: 16px;
+}
+
+.ai-btn {
+  width: 100%;
+  border: 0;
+  border-radius: 15px;
+  padding: 15px;
+  color: white;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: .2px;
+  background: linear-gradient(110deg, #a18aff, #7755d4);
+  box-shadow: 0 7px 18px #8065dc35;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+}
+
+.ai-btn:active {
+  transform: scale(.985);
+}
+
+.ai-note {
+  text-align: center;
+  font-size: 10px;
+  color: #aaa7b3;
+  margin-top: 8px;
+}
+
+/* SUGGESTIONS */
+
+.suggestions {
+  margin-top: 21px;
+}
+
+.suggestion-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.suggestion-card {
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 14px;
+  margin-bottom: 11px;
+  background: #fff;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.card-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.card-icon {
+  width: 25px;
+  height: 25px;
+  display: grid;
+  place-items: center;
+  background: #f1edff;
+  color: #8065dc;
+  border-radius: 8px;
+}
+
+.card-type {
+  font-size: 9px;
+  color: #a19eaa;
+  letter-spacing: .8px;
+}
+
+.result-text {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #555360;
+  overflow-wrap: anywhere;
+}
+
+.use-btn {
+  border: 0;
+  background: #f2efff;
+  color: #7559ca;
+  border-radius: 9px;
+  padding: 9px 13px;
+  font-size: 11px;
+  font-weight: 800;
+  margin-top: 12px;
+}
+
+.empty-state {
+  border: 1px dashed #e5e0ef;
+  border-radius: 14px;
+  padding: 16px;
+  color: #aaa6b4;
+  font-size: 12px;
+  text-align: center;
+}
+
+/* KEYBOARD */
+
+.keyboard-area {
+  margin-top: auto;
+  background: #f0f0f5;
+  padding: 12px 5px 12px;
+  border-top: 1px solid #e9e8ef;
+}
+
+.keyboard-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 9px 11px;
+}
+
+.keyboard-top strong {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 12px;
+}
+
+.keyboard-top span {
+  font-size: 10px;
+  color: #9996a3;
+}
+
+.key-row {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  margin-bottom: 9px;
+}
+
+.key {
+  flex: 1;
+  min-width: 0;
+  height: 43px;
+  border: 0;
+  border-radius: 7px;
+  background: white;
+  color: #33313c;
+  font-size: 17px;
+  font-weight: 500;
+  box-shadow: 0 2px 0 #d9d8e0;
+}
+
+.key:active {
+  background: #e8e2ff;
+}
+
+.key.special {
+  background: #d9d7e2;
+  font-size: 13px;
+  flex: 1.45;
+}
+
+.key.space {
+  flex: 4;
+  font-size: 12px;
+  color: #888493;
+}
+
+.key.return {
+  background: #8065dc;
+  color: white;
+  box-shadow: 0 2px 0 #6249b5;
+  flex: 1.4;
+  font-size: 13px;
+}
+
+.keyboard-footer {
+  text-align: center;
+  font-size: 9px;
+  color: #aaa7b3;
+  padding-top: 5px;
+}
+
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translate(-50%, 20px);
+  background: #282533;
+  color: white;
+  padding: 11px 17px;
+  border-radius: 12px;
+  font-size: 12px;
+  opacity: 0;
+  pointer-events: none;
+  transition: .25s;
+  z-index: 10;
+  white-space: nowrap;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (min-width: 600px) {
+  body {
+    background: #f2f1f7;
+  }
+  .app {
+    box-shadow: 0 0 35px #21144a0c;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+  <header class="header">
+    <div class="brand">
+      <div class="logo">R</div>
+      <div>
+        <div class="brand-name">Remark AI</div>
+        <div class="brand-sub">INTELLIGENT KEYBOARD</div>
+      </div>
+    </div>
+    <div class="status">● PROTOTYPE</div>
+  </header>
+
+  <main class="main">
+
+    <div class="section-heading">
+      <span>YOUR TEXT</span>
+      <button class="clear-btn" onclick="clearAll()">Clear all ×</button>
+    </div>
+
+    <div class="editor-card">
+      <textarea id="editor" placeholder="Start typing your thoughts here..." spellcheck="true"></textarea>
+      <div class="editor-bottom">
+        <span class="editor-hint">Express your thoughts freely.</span>
+        <button class="copy-btn" onclick="copyText()">Copy text ↗</button>
+      </div>
+    </div>
+
+    <div class="ai-area">
+      <button class="ai-btn" onclick="generateSuggestions()">
+        <span>✦</span> Enhance with AI
+      </button>
+      <div class="ai-note">Transform your words into something remarkable.</div>
+    </div>
+
+    <section class="suggestions">
+      <div class="suggestion-title">Smart suggestions</div>
+
+      <div id="results">
+        <div class="empty-state">
+          Your suggestions will appear here.<br>
+          Type something and tap Enhance with AI.
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <section class="keyboard-area">
+    <div class="keyboard-top">
+      <strong>Remark Keyboard</strong>
+      <span>⌨ Custom typing interface</span>
+    </div>
+
+    <div class="key-row">
+      <button class="key" onclick="typeKey('q')">q</button>
+      <button class="key" onclick="typeKey('w')">w</button>
+      <button class="key" onclick="typeKey('e')">e</button>
+      <button class="key" onclick="typeKey('r')">r</button>
+      <button class="key" onclick="typeKey('t')">t</button>
+      <button class="key" onclick="typeKey('y')">y</button>
+      <button class="key" onclick="typeKey('u')">u</button>
+      <button class="key" onclick="typeKey('i')">i</button>
+      <button class="key" onclick="typeKey('o')">o</button>
+      <button class="key" onclick="typeKey('p')">p</button>
+    </div>
+
+    <div class="key-row">
+      <button class="key" onclick="typeKey('a')">a</button>
+      <button class="key" onclick="typeKey('s')">s</button>
+      <button class="key" onclick="typeKey('d')">d</button>
+      <button class="key" onclick="typeKey('f')">f</button>
+      <button class="key" onclick="typeKey('g')">g</button>
+      <button class="key" onclick="typeKey('h')">h</button>
+      <button class="key" onclick="typeKey('j')">j</button>
+      <button class="key" onclick="typeKey('k')">k</button>
+      <button class="key" onclick="typeKey('l')">l</button>
+    </div>
+
+    <div class="key-row">
+      <button class="key special" onclick="typeKey('shift')">⇧</button>
+      <button class="key" onclick="typeKey('z')">z</button>
+      <button class="key" onclick="typeKey('x')">x</button>
+      <button class="key" onclick="typeKey('c')">c</button>
+      <button class="key" onclick="typeKey('v')">v</button>
+      <button class="key" onclick="typeKey('b')">b</button>
+      <button class="key" onclick="typeKey('n')">n</button>
+      <button class="key" onclick="typeKey('m')">m</button>
+      <button class="key special" onclick="typeKey('backspace')">⌫</button>
+    </div>
+
+    <div class="key-row">
+      <button class="key special" onclick="typeKey(',')">,</button>
+      <button class="key space" onclick="typeKey(' ')">English (US)</button>
+      <button class="key special" onclick="typeKey('.')">.</button>
+      <button class="key return" onclick="typeKey('enter')">↵</button>
+    </div>
+
+    <div class="keyboard-footer">
+      Remark AI · Smart words, better expression
+    </div>
+  </section>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const editor = document.getElementById('editor');
+const results = document.getElementById('results');
+const toast = document.getElementById('toast');
+
+let shiftMode = false;
+
+function showToast(message) {
+  toast.textContent = message;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2200);
+}
+
+/* CUSTOM KEYBOARD */
+
+function typeKey(key) {
+  editor.focus();
+
+  const start = editor.selectionStart;
+  const end = editor.selectionEnd;
+  let value = editor.value;
+
+  if (key === 'shift') {
+    shiftMode = !shiftMode;
+    showToast(shiftMode ? 'Shift enabled' : 'Shift disabled');
+    return;
+  }
+
+  if (key === 'backspace') {
+    if (start === end && start > 0) {
+      editor.value = value.slice(0, start - 1) + value.slice(end);
+      editor.setSelectionRange(start - 1, start - 1);
+    } else {
+      editor.value = value.slice(0, start) + value.slice(end);
+      editor.setSelectionRange(start, start);
+    }
+  } else {
+    let character = key === 'enter' ? '\n' : key;
+
+    if (shiftMode && /^[a-z]$/.test(character)) {
+      character = character.toUpperCase();
+      shiftMode = false;
+    }
+
+    editor.value = value.slice(0, start) + character + value.slice(end);
+
+    const newPosition = start + character.length;
+    editor.setSelectionRange(newPosition, newPosition);
+  }
+
+  editor.dispatchEvent(new Event('input'));
+}
+
+/* DEMO TEXT PROCESSING */
+
+function correctText(text) {
+  let output = text.trim();
+
+  output = output.replace(/\s+/g, ' ');
+  output = output.replace(/\bi\b/g, 'I');
+
+  if (output.length > 0) {
+    output = output.charAt(0).toUpperCase() + output.slice(1);
+  }
+
+  if (output && !/[.!?]$/.test(output)) {
+    output += '.';
+  }
+
+  return output;
+}
+
+function sophisticatedText(text) {
+  const clean = correctText(text);
+  const lower = clean.toLowerCase();
+
+  if (lower.includes('i disagree')) {
+    return 'I respectfully hold a different perspective, supported by an alternative interpretation of the matter.';
+  }
+
+  if (lower.includes('you are wrong') || lower.includes('youre wrong')) {
+    return 'Your interpretation may benefit from further examination and a more nuanced understanding of the subject.';
+  }
+
+  if (lower.includes('i dont care') || lower.includes("i don't care")) {
+    return 'I prefer to reserve my attention for matters that align with my priorities and values.';
+  }
+
+  if (lower.includes('be quiet') || lower.includes('shut up')) {
+    return 'I would appreciate a more constructive and measured approach to this conversation.';
+  }
+
+  if (lower.includes('thank you')) {
+    return 'I genuinely appreciate your consideration and the value of your contribution.';
+  }
+
+  if (lower.includes('i am busy') || lower.includes("i'm busy")) {
+    return 'My current priorities require focused attention, so I may not be immediately available.';
+  }
+
+  if (lower.includes('i am tired') || lower.includes("i'm tired")) {
+    return 'I am experiencing a degree of mental fatigue and would benefit from some time to recharge.';
+  }
+
+  return 'A more considered perspective: ' +
+    clean.replace(/\.$/, '') +
+    ' — an observation that deserves thoughtful consideration and a more nuanced perspective.';
+}
+
+/* GENERATE SUGGESTIONS */
+
+function generateSuggestions() {
+  const text = editor.value.trim();
+
+  if (!text) {
+    showToast('Please type something first.');
+    editor.focus();
+    return;
+  }
+
+  const corrected = correctText(text);
+  const sophisticated = sophisticatedText(text);
+
+  results.innerHTML = `
+    <div class="suggestion-card">
+      <div class="card-top">
+        <div class="card-label">
+          <span class="card-icon">✓</span>
+          Corrected Text
+        </div>
+        <span class="card-type">GRAMMAR & CLARITY</span>
+      </div>
+      <div class="result-text">${escapeHTML(corrected)}</div>
+      <button class="use-btn" onclick="useSuggestion('corrected')">
+        Use this text ↗
+      </button>
+    </div>
+
+    <div class="suggestion-card">
+      <div class="card-top">
+        <div class="card-label">
+          <span class="card-icon">✦</span>
+          Sophisticated Remark
+        </div>
+        <span class="card-type">ADVANCED EXPRESSION</span>
+      </div>
+      <div class="result-text">${escapeHTML(sophisticated)}</div>
+      <button class="use-btn" onclick="useSuggestion('sophisticated')">
+        Use this remark ↗
+      </button>
+    </div>
+  `;
+
+  window.lastCorrected = corrected;
+  window.lastSophisticated = sophisticated;
+
+  showToast('Suggestions generated!');
+}
+
+function escapeHTML(text) {
+  return text.replace(/[&<>"']/g, char => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#039;'
+  })[char]);
+}
+
+/* INSERT SUGGESTION */
+
+function useSuggestion(type) {
+  const value = type === 'corrected'
+    ? window.lastCorrected
+    : window.lastSophisticated;
+
+  editor.value = value;
+  editor.focus();
+  editor.setSelectionRange(value.length, value.length);
+
+  showToast('Suggestion inserted into editor.');
+}
+
+/* COPY */
+
+async function copyText() {
+  const text = editor.value;
+
+  if (!text.trim()) {
+    showToast('Nothing to copy.');
+    return;
+  }
+
+  try {
+    await navigator.clipboard.writeText(text);
+    showToast('Text copied successfully!');
+  } catch (error) {
+    editor.select();
+    document.execCommand('copy');
+    showToast('Text copied!');
+  }
+}
+
+/* CLEAR */
+
+function clearAll() {
+  editor.value = '';
+  results.innerHTML = `
+    <div class="empty-state">
+      Your suggestions will appear here.<br>
+      Type something and tap Enhance with AI.
+    </div>
+  `;
+
+  editor.focus();
+  showToast('Editor cleared.');
+}
+</script>
+
+</body>
+</html>
